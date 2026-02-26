@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Coding Cheat Sheet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        code, pre { font-family: 'Fira Code', monospace; }
+        .diagram-container { background: white; border-radius: 8px; padding: 1rem; border: 1px solid #e2e8f0; }
+        @media print {
+            .no-print { display: none; }
+            body { background: white; }
+            .page-break { page-break-before: always; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-8 border-b-4 border-blue-600 pb-4">
+            <div>
+                <h1 class="text-4xl font-bold text-slate-900">Python Programming Cheat Sheet</h1>
+                <p class="text-slate-600 font-medium">Core Concepts: Input, Casting, Selection & Iteration</p>
+            </div>
+            <div class="no-print bg-blue-600 text-white px-4 py-2 rounded-lg cursor-pointer hover:bg-blue-700 transition" onclick="window.print()">
+                Print to PDF
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- SECTION 1: INPUT & OUTPUT -->
+            <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-blue-700 mb-4 flex items-center">
+                    <span class="mr-2">1.</span> Input & Output
+                </h2>
+                <p class="text-slate-600 mb-4">Collecting data from the user and showing results.</p>
+                <div class="diagram-container mb-4 flex justify-center">
+                    <svg width="300" height="100" viewBox="0 0 300 100">
+                        <rect x="10" y="30" width="80" height="40" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+                        <text x="50" y="55" text-anchor="middle" font-size="12">User Input</text>
+                        <path d="M90 50 L130 50" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+                        <rect x="130" y="30" width="80" height="40" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+                        <text x="170" y="55" text-anchor="middle" font-size="12">Process</text>
+                        <path d="M210 50 L250 50" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+                        <circle cx="270" cy="50" r="20" fill="#fee2e2" stroke="#dc2626"/>
+                        <text x="270" y="55" text-anchor="middle" font-size="10">Print</text>
+                        <defs>
+                            <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#94a3b8" />
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-lg text-sm mb-2">
+# Asking for text
+name = input("Enter name: ")
+
+# Printing result
+print("Hello " + name)</pre>
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-3 text-xs text-amber-800">
+                    <strong>Warning:</strong> All inputs start as <strong>Strings</strong> (text), even if numbers are typed!
+                </div>
+            </section>
+
+            <!-- SECTION 2: CASTING (TYPE CONVERSION) -->
+            <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-blue-700 mb-4 flex items-center">
+                    <span class="mr-2">2.</span> Casting
+                </h2>
+                <p class="text-slate-600 mb-4">Converting data types so they work together.</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-500 uppercase mb-2">To Number: <code>int()</code></h3>
+                        <div class="diagram-container mb-2 flex items-center justify-center space-x-4">
+                            <span class="bg-slate-100 px-3 py-1 rounded border border-dashed text-xs">"15" (str)</span>
+                            <span class="text-blue-500 font-bold">➔</span>
+                            <span class="bg-blue-100 px-3 py-1 rounded border border-blue-400 font-bold text-xs">15 (int)</span>
+                        </div>
+                        <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs">
+# Convert input to a number for math
+age = int(input("Enter age: "))
+next_year = age + 1</pre>
+                    </div>
+
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-500 uppercase mb-2">To Text: <code>str()</code></h3>
+                        <div class="diagram-container mb-2 flex items-center justify-center space-x-4">
+                            <span class="bg-blue-100 px-3 py-1 rounded border border-blue-400 font-bold text-xs">100 (int)</span>
+                            <span class="text-green-500 font-bold">➔</span>
+                            <span class="bg-slate-100 px-3 py-1 rounded border border-dashed text-xs">"100" (str)</span>
+                        </div>
+                        <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs">
+# Convert number to string to print it with text
+score = 100
+print("Your score is: " + str(score))</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: SELECTION (IF) -->
+            <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-blue-700 mb-4 flex items-center">
+                    <span class="mr-2">3.</span> Selection (IF)
+                </h2>
+                <p class="text-slate-600 mb-4">Making decisions based on conditions.</p>
+                <div class="diagram-container mb-4 flex justify-center">
+                    <svg width="200" height="120" viewBox="0 0 200 120">
+                        <path d="M100 10 L150 40 L100 70 L50 40 Z" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+                        <text x="100" y="45" text-anchor="middle" font-size="10">Condition?</text>
+                        <path d="M150 40 L180 40 L180 90" stroke="#10b981" fill="none" marker-end="url(#arrow-g)"/>
+                        <text x="185" y="65" font-size="9" fill="#10b981">YES</text>
+                        <path d="M50 40 L20 40 L20 90" stroke="#ef4444" fill="none" marker-end="url(#arrow-r)"/>
+                        <text x="5" y="65" font-size="9" fill="#ef4444">NO</text>
+                        <defs>
+                            <marker id="arrow-g" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#10b981" /></marker>
+                            <marker id="arrow-r" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#ef4444" /></marker>
+                        </defs>
+                    </svg>
+                </div>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-lg text-sm">
+if age >= 18:
+    print("Old enough")
+else:
+    print("Too young")</pre>
+                <p class="text-xs text-slate-500 mt-2"><strong>Operators:</strong> == (equal), != (not equal), >, <, >=, <=</p>
+            </section>
+
+            <!-- SECTION 4: ITERATION (FOR) -->
+            <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-blue-700 mb-4 flex items-center">
+                    <span class="mr-2">4.</span> Fixed Iteration (FOR)
+                </h2>
+                <p class="text-slate-600 mb-4">Repeating code a set number of times.</p>
+                <div class="diagram-container mb-4 flex justify-center">
+                    <svg width="100" height="100" viewBox="0 0 100 100">
+                        <path d="M50 10 A40 40 0 1 1 49 10" fill="none" stroke="#8b5cf6" stroke-width="4" stroke-dasharray="5,3" marker-end="url(#arrow-p)"/>
+                        <text x="50" y="55" text-anchor="middle" font-size="14" font-weight="bold">Loop</text>
+                        <defs>
+                            <marker id="arrow-p" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#8b5cf6" /></marker>
+                        </defs>
+                    </svg>
+                </div>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-lg text-sm">
+# Repeat 5 times (0 to 4)
+for i in range(5):
+    print("Repeat number:", i)
+
+# Start, Stop
+for i in range(1, 11):
+    print(i) # 1 to 10</pre>
+            </section>
+        </div>
+
+        <!-- THE GOLDEN RULES -->
+        <footer class="mt-8 bg-blue-900 text-white p-8 rounded-2xl">
+            <h3 class="text-2xl font-bold mb-4 flex items-center">
+                <i class="fa-solid fa-star text-yellow-400 mr-3"></i>
+                The 3 Golden Rules of Python
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="border-l-2 border-blue-400 pl-4">
+                    <h4 class="font-bold text-blue-300 mb-1 italic">Indentation Matters</h4>
+                    <p class="text-sm">Everything inside an <code>if</code> or <code>for</code> MUST be indented with a Tab or 4 spaces.</p>
+                </div>
+                <div class="border-l-2 border-blue-400 pl-4">
+                    <h4 class="font-bold text-blue-300 mb-1 italic">The Colon (:)</h4>
+                    <p class="text-sm">Never forget the colon at the end of your <code>if</code>, <code>else</code>, or <code>for</code> lines.</p>
+                </div>
+                <div class="border-l-2 border-blue-400 pl-4">
+                    <h4 class="font-bold text-blue-300 mb-1 italic">Types are Specific</h4>
+                    <p class="text-sm">You can't add a String to an Integer. Use <code>int()</code> for math and <code>str()</code> to join text.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
